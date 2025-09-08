@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Dashboard</h2>
+    <ul>
+      <li><a href="#" onclick="showSection('auth')">User Authentication & Roles</a></li>
+      <li><a href="#" onclick="showSection('patients')">Patient Management</a></li>
+      <li><a href="#" onclick="showSection('appointments')">Appointment Management</a></li>
+      <li><a href="#" onclick="showSection('staff')">Doctor & Staff Management</a></li>
+      <li><a href="#" onclick="showSection('billing')">Billing & Invoicing</a></li>
+      <li><a href="#" onclick="showSection('pharmacy')">Pharmacy / Inventory</a></li>
+      <li><a href="#" onclick="showSection('lab')">Laboratory Management</a></li>
+      <li><a href="#" onclick="showSection('records')">Medical Records (EMR)</a></li>
+      <li><a href="#" onclick="showSection('reports')">Reports & Analytics</a></li>
+    </ul>
+  </div>
+
+  <!-- Main content -->
+  <div class="content">
+    <h1>Hospital Management System</h1>
+    <p>Select a section from the sidebar to manage hospital operations.</p>
+
+    <!-- Section 1: User Authentication & Roles -->
+    <div id="auth" class="form-section">
+      <h2>User Authentication & Roles</h2>
+      <form>
+        <label>Username</label>
+        <input type="text" placeholder="Enter username" required>
+
+        <label>Password</label>
+        <input type="password" placeholder="Enter password" required>
+
+        <label>Select Role</label>
+        <select>
+          <option>Admin</option>
+          <option>Doctor</option>
+          <option>Nurse</option>
+          <option>Receptionist</option>
+          <option>Patient</option>
+        </select>
+
+        <label>
+          <input type="checkbox"> Enable Role-Based Access Control
+        </label>
+
+        <button type="submit">Login / Signup</button>
+      </form>
+    </div>
+
+    <!-- Section 2: Patient Management -->
+    <div id="patients" class="form-section">
+      <h2>Patient Management</h2>
+      <form>
+        <label>Patient Name</label>
+        <input type="text" placeholder="Enter patient name">
+
+        <label>Age</label>
+        <input type="number" placeholder="Enter age">
+
+        <label>Medical History</label>
+        <textarea placeholder="Enter history, diagnoses, treatments"></textarea>
+
+        <label>Upload Reports</label>
+        <input type="file" multiple>
+
+        <div class="form-buttons">
+          <button type="submit">Add Patient</button>
+          <button type="button">Edit Patient</button>
+          <button type="button">Delete Patient</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Section 3: Appointment Management -->
+    <div id="appointments" class="form-section">
+      <h2>Appointment Management</h2>
+      <form>
+        <label>Book Appointment (Patient)</label>
+        <input type="text" placeholder="Enter patient name">
+
+        <label>Doctor Availability</label>
+        <input type="text" placeholder="Enter available timings">
+
+        <label>Set Reminder</label>
+        <input type="datetime-local">
+
+        <label>Calendar View</label>
+        <input type="date">
+
+        <div class="form-buttons">
+          <button type="submit">Book Appointment</button>
+          <button type="button">Notify Doctor</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Section 4: Doctor & Staff Management -->
+    <div id="staff" class="form-section">
+      <h2>Doctor & Staff Management</h2>
+      <form>
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter full name" required>
+
+        <label>Role</label>
+        <select>
+          <option>Doctor</option>
+          <option>Nurse</option>
+          <option>Lab Technician</option>
+          <option>Receptionist</option>
+          <option>Other</option>
+        </select>
+
+        <label>Department</label>
+        <select>
+          <option>Cardiology</option>
+          <option>Neurology</option>
+          <option>Pediatrics</option>
+          <option>General Medicine</option>
+          <option>Emergency</option>
+        </select>
+
+        <label>Shift</label>
+        <select>
+          <option>Morning</option>
+          <option>Evening</option>
+          <option>Night</option>
+        </select>
+
+        <label>
+          <input type="checkbox"> Track Attendance
+        </label>
+
+        <div class="form-buttons">
+          <button type="submit">Add Staff</button>
+          <button type="button">Edit Profile</button>
+          <button type="button">Delete Staff</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Section 5: Billing & Invoicing -->
+    <div id="billing" class="form-section">
+      <h2>Billing & Invoicing</h2>
+      <form>
+        <label>Patient Name</label>
+        <input type="text" placeholder="Enter patient name">
+
+        <label>Service / Treatment</label>
+        <input type="text" placeholder="Enter service details">
+
+        <label>Amount</label>
+        <input type="number" placeholder="Enter amount">
+
+        <label>Discount</label>
+        <input type="number" placeholder="Enter discount">
+
+        <label>Total</label>
+        <input type="number" placeholder="Auto-calculated" readonly>
+
+        <div class="form-buttons">
+          <button type="submit">Generate Invoice</button>
+          <button type="button">Print</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Section 6: Pharmacy / Inventory -->
+    <div id="pharmacy" class="form-section">
+      <h2>Pharmacy / Inventory Management</h2>
+      <form>
+        <label>Medicine Name</label>
+        <input type="text" placeholder="Enter medicine name">
+
+        <label>Quantity</label>
+        <input type="number" placeholder="Enter quantity">
+
+        <label>Expiry Date</label>
+        <input type="date">
+
+        <label>Supplier</label>
+        <input type="text" placeholder="Enter supplier name">
+
+        <div class="form-buttons">
+          <button type="submit">Add Stock</button>
+          <button type="button">Update Stock</button>
+          <button type="button">Delete Stock</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Section 7: Laboratory Management -->
+    <div id="lab" class="form-section">
+      <h2>Laboratory Management</h2>
+      <form>
+        <label>Test Name</label>
+        <input type="text" placeholder="Enter test name">
+
+        <label>Patient Name</label>
+        <input type="text" placeholder="Enter patient name">
+
+        <label>Result</label>
+        <textarea placeholder="Enter test results"></textarea>
+
+        <label>Upload Report</label>
+        <input type="file">
+
+        <div class="form-buttons">
+          <button type="submit">Add Test</button>
+          <button type="button">Update Test</button>
+          <button type="button">Delete Test</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Section 8: Medical Records (EMR) -->
+    <div id="records" class="form-section">
+      <h2>Medical Records (EMR)</h2>
+      <form>
+        <label>Patient ID</label>
+        <input type="text" placeholder="Enter patient ID">
+
+        <label>Diagnosis</label>
+        <textarea placeholder="Enter diagnosis details"></textarea>
+
+        <label>Treatment Plan</label>
+        <textarea placeholder="Enter treatment plan"></textarea>
+
+        <label>Attach Files</label>
+        <input type="file" multiple>
+
+        <div class="form-buttons">
+          <button type="submit">Save Record</button>
+          <button type="button">Update Record</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Section 9: Reports & Analytics -->
+    <div id="reports" class="form-section">
+      <h2>Reports & Analytics</h2>
+      <form>
+        <label>Report Type</label>
+        <select>
+          <option>Patient Report</option>
+          <option>Financial Report</option>
+          <option>Inventory Report</option>
+          <option>Staff Performance</option>
+        </select>
+
+        <label>Date Range</label>
+        <input type="date"> to <input type="date">
+
+        <div class="form-buttons">
+          <button type="submit">Generate Report</button>
+          <button type="button">Export PDF</button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
